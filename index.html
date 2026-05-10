@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trance">
+<meta name="theme-color" content="#0d0a08">
+<title>Trance — Selbstlernpfad</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' fill='%230d0a08'/><circle cx='90' cy='90' r='52' fill='none' stroke='%23c89f5a' stroke-width='3'/><circle cx='90' cy='90' r='28' fill='%23c89f5a' opacity='0.85'/><circle cx='90' cy='90' r='10' fill='%230d0a08'/></svg>">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Trance — Selbstlernpfad","short_name":"Trance","start_url":".","display":"standalone","background_color":"%230d0a08","theme_color":"%230d0a08","icons":[{"src":"data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 180 180%27><rect width=%27180%27 height=%27180%27 fill=%27%230d0a08%27/><circle cx=%2790%27 cy=%2790%27 r=%2752%27 fill=%27none%27 stroke=%27%23c89f5a%27 stroke-width=%273%27/><circle cx=%2790%27 cy=%2790%27 r=%2728%27 fill=%27%23c89f5a%27 opacity=%270.85%27/><circle cx=%2790%27 cy=%2790%27 r=%2710%27 fill=%27%230d0a08%27/></svg>","sizes":"180x180","type":"image/svg+xml"}]}'>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+:root {
+  --bg: #0d0a08;
+  --surface: #1a1410;
+  --surface-2: #251c16;
+  --accent: #c89f5a;
+  --accent-dim: #8a6d3d;
+  --text: #ede4d6;
+  --text-dim: #9e8e7a;
+  --subtle: #4a3f33;
+  --success: #7da26b;
+  --warning: #c4543a;
+  --critical: #d94e3a;
+  --serif: 'Iowan Old Style', 'Apple Garamond', Baskerville, 'Times New Roman', serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  height: 100%;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #1a1410 0%, transparent 60%),
+    radial-gradient(ellipse at bottom, #1a1410 0%, transparent 60%),
+    var(--bg);
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: 0.01em; }
+h1 { font-size: 1.75rem; line-height: 1.2; }
+h2 { font-size: 1.4rem; line-height: 1.25; margin-bottom: 0.75rem; color: var(--text); }
+h3 { font-size: 1.1rem; line-height: 1.3; margin-bottom: 0.5rem; color: var(--accent); }
+p { margin-bottom: 0.75rem; color: var(--text); }
+small, .small { font-size: 0.85rem; color: var(--text-dim); }
+.dim { color: var(--text-dim); }
+.accent { color: var(--accent); }
+
+/* Layout */
+#app { max-width: 540px; margin: 0 auto; padding: 1rem 1.25rem 6rem; min-height: 100vh; }
+.view { display: none; animation: fadeIn 0.25s ease-out; }
+.view.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Header */
+.app-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.5rem 0 1.25rem;
+}
+.app-title {
+  font-family: var(--serif); font-size: 1.25rem;
+  letter-spacing: 0.05em; color: var(--accent);
+}
+.app-day {
+  font-size: 0.8rem; color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--subtle);
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.card-accent {
+  border-color: var(--accent-dim);
+  background: linear-gradient(135deg, rgba(200,159,90,0.08), transparent);
+}
+.card-warn {
+  border-color: var(--warning);
+  background: linear-gradient(135deg, rgba(196,84,58,0.1), transparent);
+}
+
+/* Buttons */
+button, .btn {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 10px;
+  padding: 0.85rem 1.25rem;
+  cursor: pointer;
+  background: var(--surface-2);
+  color: var(--text);
+  transition: opacity 0.15s, transform 0.1s;
+  width: 100%;
+  text-align: center;
+  display: inline-block;
+  text-decoration: none;
+  -webkit-appearance: none;
+}
+button:active, .btn:active { transform: scale(0.98); opacity: 0.85; }
+.btn-primary {
+  background: var(--accent); color: var(--bg); font-weight: 600;
+}
+.btn-secondary { background: var(--surface-2); color: var(--text); }
+.btn-ghost { background: transparent; color: var(--text-dim); border: 1px solid var(--subtle); }
+.btn-danger { background: var(--critical); color: white; font-weight: 600; }
+.btn-row { display: flex; gap: 0.5rem; }
+.btn-row > * { flex: 1; }
+
+/* Input */
+input[type="text"], input[type="date"], textarea, select {
+  width: 100%; padding: 0.75rem;
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--subtle); border-radius: 8px;
+  font-family: inherit; font-size: 1rem;
+}
+textarea { resize: vertical; min-height: 80px; }
+input[type="range"] { width: 100%; }
+label { display: block; font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.4rem; }
+
+/* Bottom nav */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  display: flex; justify-content: space-around;
+  background: rgba(13,10,8,0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--subtle);
+  padding: 0.5rem 0 calc(0.5rem + env(safe-area-inset-bottom));
+  z-index: 100;
+}
+.bottom-nav button {
+  background: transparent; padding: 0.5rem 0.25rem;
+  font-size: 0.65rem; color: var(--text-dim);
+  display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+  width: auto; flex: 1; border-radius: 0;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.bottom-nav button.active { color: var(--accent); }
+.bottom-nav .icon { font-size: 1.4rem; line-height: 1; }
+
+/* Moon progress */
+.moon-progress {
+  display: grid; grid-template-columns: repeat(8, 1fr);
+  gap: 0.5rem; padding: 1rem 0; align-items: center;
+}
+.moon-cell {
+  aspect-ratio: 1; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; opacity: 0.3;
+  position: relative;
+}
+.moon-cell.done { opacity: 1; }
+.moon-cell.current {
+  opacity: 1; transform: scale(1.15);
+  filter: drop-shadow(0 0 8px var(--accent));
+}
+
+/* Phase badge */
+.phase-badge {
+  display: inline-block;
+  background: var(--surface-2); color: var(--accent);
+  padding: 0.25rem 0.75rem; border-radius: 999px;
+  font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+  border: 1px solid var(--accent-dim);
+}
+
+/* Stat row */
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 1rem 0; }
+.stat-cell {
+  background: var(--surface); border: 1px solid var(--subtle);
+  border-radius: 10px; padding: 0.85rem;
+  text-align: center;
+}
+.stat-cell .num { font-family: var(--serif); font-size: 1.8rem; color: var(--accent); line-height: 1; }
+.stat-cell .label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.25rem; }
+
+/* Checklist */
+.check-item {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  padding: 0.75rem 0; cursor: pointer;
+  border-bottom: 1px solid var(--subtle);
+}
+.check-item:last-child { border-bottom: none; }
+.check-box {
+  width: 24px; height: 24px; border-radius: 6px;
+  border: 2px solid var(--subtle);
+  flex-shrink: 0; margin-top: 2px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.check-item.checked .check-box {
+  background: var(--accent); border-color: var(--accent);
+  color: var(--bg); font-weight: bold;
+}
+.check-text { flex: 1; line-height: 1.4; font-size: 0.95rem; }
+
+/* Session player */
+.player {
+  position: fixed; inset: 0;
+  background: var(--bg);
+  display: none; flex-direction: column;
+  z-index: 200;
+  padding: 1.5rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom));
+  padding-top: calc(1.5rem + env(safe-area-inset-top));
+}
+.player.active { display: flex; }
+.player-phase { color: var(--text-dim); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
+.player-instruction {
+  flex: 1; display: flex; flex-direction: column; justify-content: center;
+  text-align: center; padding: 1rem 0;
+}
+.player-instruction h2 {
+  font-size: 1.6rem; font-weight: 400;
+  color: var(--text); margin-bottom: 1rem;
+  font-family: var(--serif);
+}
+.player-instruction p { color: var(--text-dim); font-size: 1rem; line-height: 1.6; }
+.player-timer {
+  font-family: var(--serif); font-size: 4.5rem; line-height: 1;
+  color: var(--accent); text-align: center;
+  font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+  margin: 1.5rem 0;
+}
+.player-pulse {
+  width: 180px; height: 180px; border-radius: 50%;
+  margin: 0 auto 1.5rem; position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.player-pulse-ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: 0.3;
+}
+.player-pulse.active .player-pulse-ring {
+  animation: pulse 0.272s ease-out infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(0.85); opacity: 0.6; }
+  100% { transform: scale(1.05); opacity: 0; }
+}
+.player-pulse-core {
+  width: 100px; height: 100px; border-radius: 50%;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem; color: var(--bg);
+  z-index: 1; transition: transform 0.05s;
+}
+.player-pulse.active .player-pulse-core {
+  animation: corepulse 0.272s ease-out infinite;
+}
+@keyframes corepulse {
+  0% { transform: scale(1.05); }
+  50% { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+.player-controls {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+  margin-top: 1rem;
+}
+.player-emergency {
+  background: transparent; color: var(--warning);
+  border: 1px solid var(--warning);
+  margin-top: 0.5rem;
+}
+.player-progress {
+  width: 100%; height: 4px; background: var(--subtle);
+  border-radius: 2px; overflow: hidden; margin: 1rem 0;
+}
+.player-progress-fill {
+  height: 100%; background: var(--accent);
+  transition: width 0.3s linear;
+  width: 0%;
+}
+
+/* Achievement */
+.achievement-toast {
+  position: fixed; top: calc(2rem + env(safe-area-inset-top)); left: 50%;
+  transform: translateX(-50%) translateY(-150px);
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 8px 32px rgba(200,159,90,0.3);
+  z-index: 1000; max-width: 90%;
+  display: flex; align-items: center; gap: 1rem;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.achievement-toast.show { transform: translateX(-50%) translateY(0); }
+.achievement-icon { font-size: 2rem; }
+.achievement-title { font-family: var(--serif); color: var(--accent); font-size: 1rem; }
+.achievement-desc { font-size: 0.8rem; color: var(--text-dim); }
+
+/* Achievement grid */
+.ach-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+.ach-card {
+  background: var(--surface); border: 1px solid var(--subtle);
+  border-radius: 10px; padding: 1rem; text-align: center;
+  opacity: 0.4;
+}
+.ach-card.unlocked { opacity: 1; border-color: var(--accent-dim); }
+.ach-card .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+.ach-card .title { font-family: var(--serif); font-size: 0.9rem; color: var(--accent); margin-bottom: 0.25rem; }
+.ach-card .desc { font-size: 0.7rem; color: var(--text-dim); line-height: 1.3; }
+
+/* Log items */
+.log-item {
+  background: var(--surface); border: 1px solid var(--subtle);
+  border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.5rem;
+}
+.log-item-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.85rem; color: var(--text-dim); margin-bottom: 0.25rem;
+}
+.log-item-tags {
+  display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem;
+}
+.tag {
+  background: var(--surface-2); color: var(--text-dim);
+  padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.7rem;
+}
+.tag.active { background: var(--accent-dim); color: var(--text); }
+
+/* Slider */
+.slider-row { margin: 1rem 0; }
+.slider-row .slider-value {
+  font-family: var(--serif); color: var(--accent);
+  font-size: 1.2rem; float: right;
+}
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  height: 6px; background: var(--subtle); border-radius: 3px; outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 24px; height: 24px; background: var(--accent);
+  border-radius: 50%; cursor: pointer;
+  border: 3px solid var(--bg);
+}
+
+/* Tag picker */
+.tag-picker { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 1rem; }
+.tag-picker .tag {
+  cursor: pointer; padding: 0.5rem 0.85rem; font-size: 0.85rem;
+  border: 1px solid var(--subtle); background: transparent;
+}
+.tag-picker .tag.selected {
+  background: var(--accent-dim); color: var(--text);
+  border-color: var(--accent);
+}
+
+/* Plan timeline */
+.plan-week { margin-bottom: 1.5rem; }
+.plan-week h3 { display: flex; justify-content: space-between; align-items: baseline; }
+.plan-week-status { font-size: 0.7rem; color: var(--text-dim); }
+.plan-week.active { border-left: 3px solid var(--accent); padding-left: 1rem; }
+.plan-week.done { opacity: 0.6; }
+.plan-week.done h3 { color: var(--text-dim); }
+
+/* Modal */
+.modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+  display: none; align-items: center; justify-content: center;
+  z-index: 500; padding: 1rem;
+  padding-top: calc(1rem + env(safe-area-inset-top));
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+.modal.active { display: flex; }
+.modal-content {
+  background: var(--surface); border: 1px solid var(--accent-dim);
+  border-radius: 14px; padding: 1.5rem;
+  max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto;
+}
+
+/* Helpers */
+.spacer { height: 1rem; }
+.spacer-lg { height: 2rem; }
+.center { text-align: center; }
+.hidden { display: none !important; }
+
+/* Welcome screen */
+.welcome { text-align: center; padding: 3rem 1rem; }
+.welcome .moon-icon { font-size: 4rem; margin-bottom: 1.5rem; }
+.welcome h1 { font-size: 2.25rem; margin-bottom: 0.5rem; }
+.welcome .subtitle { color: var(--text-dim); margin-bottom: 2rem; font-style: italic; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<!-- Bottom Nav (rendered by JS) -->
+<nav id="nav" class="bottom-nav hidden"></nav>
+
+<!-- Session Player Overlay -->
+<div id="player" class="player">
+  <div class="player-phase" id="player-phase">Phase 1 · Tag 1</div>
+  <div class="player-instruction" id="player-instruction"></div>
+  <div class="player-pulse" id="player-pulse">
+    <div class="player-pulse-ring"></div>
+    <div class="player-pulse-core" id="player-core">⏵</div>
+  </div>
+  <div class="player-timer" id="player-timer">20:00</div>
+  <div class="player-progress"><div class="player-progress-fill" id="player-progress-fill"></div></div>
+  <div class="player-controls" id="player-controls">
+    <button class="btn-secondary" id="player-pause">Pause</button>
+    <button class="btn-primary" id="player-end">Beenden</button>
+  </div>
+  <button class="player-emergency" id="player-emergency">⚠ Sofort beenden</button>
+</div>
+
+<!-- Achievement Toast -->
+<div id="ach-toast" class="achievement-toast">
+  <div class="achievement-icon" id="ach-icon">🌙</div>
+  <div>
+    <div class="achievement-title" id="ach-title"></div>
+    <div class="achievement-desc" id="ach-desc"></div>
+  </div>
+</div>
+
+<!-- Generic Modal -->
+<div id="modal" class="modal">
+  <div class="modal-content" id="modal-content"></div>
+</div>
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+const STORAGE_KEY = 'trance_app_v1';
+const PHASES = [
+  { num: 1, name: 'Hör-Conditioning', weeks: '1–2', startDay: 1, endDay: 14, freq: '3×/Woche', mins: 15, setting: 'Liegend, Augen zu, Kopfhörer', color: '#7d8ec4' },
+  { num: 2, name: 'Bewegung & Lautpraxis', weeks: '3–4', startDay: 15, endDay: 28, freq: '4×/Woche', mins: 20, setting: 'Stehend, Bewegungsfreiheit', color: '#c4a37d' },
+  { num: 3, name: 'Willentliche Kontrolle', weeks: '5–6', startDay: 29, endDay: 42, freq: '5×/Woche', mins: 20, setting: 'Stehend, mit Anker-Ritualen', color: '#c47d8e' },
+  { num: 4, name: 'Integration', weeks: '7–8', startDay: 43, endDay: 56, freq: '4–5×/Woche', mins: 20, setting: 'Variable Praxis', color: '#a3c47d' }
+];
+
+const ACHIEVEMENTS = {
+  first_step: { icon: '🌑', title: 'Erster Schritt', desc: 'Erste Session abgeschlossen', xp: 50 },
+  three_streak: { icon: '🌒', title: 'Drei in Folge', desc: '3 Tage Streak', xp: 75 },
+  seven_streak: { icon: '🌓', title: 'Siebenstern', desc: '7 Tage Streak', xp: 150 },
+  fourteen_streak: { icon: '🌔', title: 'Halbmond-Disziplin', desc: '14 Tage Streak', xp: 250 },
+  twentyone_streak: { icon: '🌕', title: 'Vollmond-Praxis', desc: '21 Tage Streak', xp: 400 },
+  phase_1_complete: { icon: '🪷', title: 'Phase 1 vollendet', desc: 'Hör-Conditioning abgeschlossen', xp: 200 },
+  phase_2_complete: { icon: '🥁', title: 'Phase 2 vollendet', desc: 'Bewegung & Laute integriert', xp: 250 },
+  phase_3_complete: { icon: '🧭', title: 'Phase 3 vollendet', desc: 'Willentliche Kontrolle erlernt', xp: 300 },
+  phase_4_complete: { icon: '⚜', title: 'Acht-Wochen-Wolf', desc: 'Den vollen Pfad gegangen', xp: 500 },
+  first_movement: { icon: '🌬', title: 'Erste Bewegung', desc: 'Bewegungsimpuls zugelassen', xp: 75 },
+  first_vocal: { icon: '🐺', title: 'Wolfsgeist-Ruf', desc: 'Erste Vokalisation gewagt', xp: 100 },
+  first_intense: { icon: '🔥', title: 'Tiefer Tauchgang', desc: 'Intensität ≥ 8 erlebt', xp: 100 },
+  silent_practice: { icon: '🤫', title: 'Stiller Berg', desc: 'Erste Session ohne Sound', xp: 150 },
+  long_session: { icon: '⏳', title: 'Lang-Atmer', desc: 'Erste 30+ Min Session', xp: 100 },
+  ten_sessions: { icon: '🪐', title: 'Zehnerlauf', desc: '10 Sessions insgesamt', xp: 100 },
+  twenty_sessions: { icon: '✨', title: 'Zwanzigerstern', desc: '20 Sessions insgesamt', xp: 175 },
+  thirty_sessions: { icon: '☀', title: 'Dreissigfaches Licht', desc: '30 Sessions insgesamt', xp: 250 },
+  log_master: { icon: '📓', title: 'Wissender', desc: '10 Logbuch-Einträge geschrieben', xp: 100 },
+  reflection: { icon: '🪞', title: 'Spiegel-Praxis', desc: 'Erstes Wochen-Review', xp: 75 }
+};
+
+let state = {
+  startDate: null,
+  prerequisitesAccepted: false,
+  sessions: [],
+  achievements: {},
+  preferences: { volume: 0.55, vibrate: true },
+  weekReviews: [],
+  appCreated: null
+};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      state = { ...state, ...JSON.parse(saved) };
+    }
+  } catch (e) { console.warn('State load failed', e); }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function resetState() {
+  if (confirm('Wirklich alle Daten löschen? Sessions, Logbuch, Erfolge — alles weg.')) {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function todayISO() {
+  const d = new Date();
+  return d.toISOString().split('T')[0];
+}
+function dateISO(d) { return new Date(d).toISOString().split('T')[0]; }
+function daysBetween(a, b) {
+  const ms = new Date(b).setHours(0,0,0,0) - new Date(a).setHours(0,0,0,0);
+  return Math.floor(ms / 86400000);
+}
+function currentDay() {
+  if (!state.startDate) return 0;
+  return daysBetween(state.startDate, todayISO()) + 1;
+}
+function currentPhase() {
+  const day = currentDay();
+  if (day < 1) return null;
+  if (day > 56) return PHASES[3]; // beyond plan, integration mode
+  return PHASES.find(p => day >= p.startDay && day <= p.endDay);
+}
+function streak() {
+  if (state.sessions.length === 0) return 0;
+  const dates = [...new Set(state.sessions.map(s => s.date))].sort().reverse();
+  let count = 0;
+  let checkDate = todayISO();
+  // allow if today not done yet — count back from yesterday
+  if (dates[0] !== todayISO()) {
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    checkDate = dateISO(y);
+  }
+  for (const d of dates) {
+    if (d === checkDate) {
+      count++;
+      const prev = new Date(checkDate); prev.setDate(prev.getDate() - 1);
+      checkDate = dateISO(prev);
+    } else if (d < checkDate) {
+      break;
+    }
+  }
+  return count;
+}
+function totalXP() {
+  return Object.keys(state.achievements).reduce((sum, id) => sum + (ACHIEVEMENTS[id]?.xp || 0), 0);
+}
+function totalMinutes() {
+  return state.sessions.reduce((sum, s) => sum + (s.durationMinutes || 0), 0);
+}
+function todayDoneCount() {
+  return state.sessions.filter(s => s.date === todayISO()).length;
+}
+
+// ============================================================
+// AUDIO ENGINE V2 — Multi-Layer Trance Loop
+// Inspired by Sombrun's sound loop composition:
+//   - Mongolian frame drum sequences, broken/syncopated
+//   - Binaural beats: 100-200 Hz carrier, <10 Hz beat (theta range)
+//   - Sub-bass rumble (earthquake-like)
+//   - Bubbling mid-high texture (boiling water)
+//   - Optional tribal vocal hint
+// ============================================================
+let audioCtx = null;
+let drumScheduler = null;
+let drumActive = false;
+let currentBPM = 220;
+let drumStep = 0;
+let nextDrumTime = 0;
+let activeAudioNodes = [];
+let pulseElement = null;
+let masterGain = null;
+
+// Drum velocity pattern — mongolian-inspired uneven accent (8 steps)
+const DRUM_PATTERN = [1.0, 0.65, 0.85, 0.7, 0.95, 0.6, 0.8, 0.7];
+
+function initAudio() {
+  if (!audioCtx) {
+    const Ctor = window.AudioContext || window.webkitAudioContext;
+    if (!Ctor) return false;
+    audioCtx = new Ctor();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 1.0;
+    masterGain.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return true;
+}
+
+// Layer 1 — Frame drum hit (warm, organic, slight stereo)
+function playFrameDrum(when, velocity) {
+  velocity = velocity || 1;
+  const vol = state.preferences.volume * velocity;
+
+  // Noise body for the membrane
+  const dur = 0.22;
+  const buf = audioCtx.createBuffer(2, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
+  for (let ch = 0; ch < 2; ch++) {
+    const data = buf.getChannelData(ch);
+    for (let i = 0; i < data.length; i++) {
+      const decay = Math.exp(-i / (audioCtx.sampleRate * 0.05));
+      data[i] = (Math.random() * 2 - 1) * decay;
+    }
+  }
+  const noise = audioCtx.createBufferSource();
+  noise.buffer = buf;
+
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.frequency.value = 170 + (Math.random() * 40 - 20); // varied tone
+  filter.Q.value = 1.4;
+
+  const noiseGain = audioCtx.createGain();
+  noiseGain.gain.setValueAtTime(vol * 0.55, when);
+
+  // Slight random stereo for spatial life
+  const panner = audioCtx.createStereoPanner();
+  panner.pan.value = (Math.random() - 0.5) * 0.35;
+
+  noise.connect(filter); filter.connect(noiseGain);
+  noiseGain.connect(panner); panner.connect(masterGain);
+  noise.start(when);
+
+  // Low body oscillator — warmth and depth
+  const osc = audioCtx.createOscillator();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(82 + Math.random() * 8, when);
+  osc.frequency.exponentialRampToValueAtTime(48, when + 0.1);
+  const oscGain = audioCtx.createGain();
+  oscGain.gain.setValueAtTime(vol * 0.75, when);
+  oscGain.gain.exponentialRampToValueAtTime(0.001, when + 0.18);
+  osc.connect(oscGain); oscGain.connect(masterGain);
+  osc.start(when); osc.stop(when + 0.2);
+}
+
+// Drum scheduler — uneven, slightly humanized
+function scheduleDrums() {
+  if (!drumActive || !audioCtx) return;
+  const beatInterval = 60.0 / currentBPM;
+  const lookahead = 0.2;
+
+  while (nextDrumTime < audioCtx.currentTime + lookahead) {
+    const velocity = DRUM_PATTERN[drumStep % DRUM_PATTERN.length];
+    const timingJitter = (Math.random() - 0.5) * 0.014; // ±7ms human feel
+    const velocityJitter = 1 + (Math.random() - 0.5) * 0.18; // ±9%
+
+    playFrameDrum(nextDrumTime + timingJitter, velocity * velocityJitter);
+
+    // Occasional ghost double-hit (mongolian style, ~6%)
+    if (Math.random() < 0.06 && drumStep > 0) {
+      playFrameDrum(nextDrumTime + 0.07 + Math.random() * 0.04, velocity * 0.3);
+    }
+    // Occasional accent triplet (~2%)
+    if (Math.random() < 0.02) {
+      playFrameDrum(nextDrumTime + beatInterval * 0.33, velocity * 0.45);
+      playFrameDrum(nextDrumTime + beatInterval * 0.66, velocity * 0.45);
+    }
+
+    nextDrumTime += beatInterval;
+    drumStep++;
+  }
+  drumScheduler = setTimeout(scheduleDrums, 35);
+}
+
+// Layer 2 — Binaural beats (theta range, trance induction)
+// Carrier 150Hz left / 154Hz right = 4Hz beating in the brain
+function startBinauralLayer() {
+  const merger = audioCtx.createChannelMerger(2);
+
+  const oscL = audioCtx.createOscillator();
+  oscL.type = 'sine';
+  oscL.frequency.value = 150;
+  const gainL = audioCtx.createGain();
+  gainL.gain.value = state.preferences.volume * 0.13;
+  oscL.connect(gainL); gainL.connect(merger, 0, 0);
+
+  const oscR = audioCtx.createOscillator();
+  oscR.type = 'sine';
+  oscR.frequency.value = 154; // 4 Hz binaural beat
+  const gainR = audioCtx.createGain();
+  gainR.gain.value = state.preferences.volume * 0.13;
+  oscR.connect(gainR); gainR.connect(merger, 0, 1);
+
+  merger.connect(masterGain);
+  oscL.start(); oscR.start();
+  activeAudioNodes.push(oscL, oscR);
+}
+
+// Layer 3 — Sub-bass rumble (earthquake-like, very subtle)
+function startSubBassLayer() {
+  const dur = 30;
+  const buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
+  const data = buf.getChannelData(0);
+  // Brown noise (deep rumble)
+  let lastOut = 0;
+  for (let i = 0; i < data.length; i++) {
+    const white = Math.random() * 2 - 1;
+    data[i] = (lastOut + 0.02 * white) / 1.02;
+    lastOut = data[i];
+    data[i] *= 3.5;
+  }
+
+  const src = audioCtx.createBufferSource();
+  src.buffer = buf; src.loop = true;
+
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.value = 75;
+  filter.Q.value = 1.5;
+
+  const gain = audioCtx.createGain();
+  gain.gain.value = state.preferences.volume * 0.22;
+
+  // Slow swell — earth breathing
+  const lfo = audioCtx.createOscillator();
+  lfo.frequency.value = 0.07;
+  const lfoGain = audioCtx.createGain();
+  lfoGain.gain.value = state.preferences.volume * 0.12;
+  lfo.connect(lfoGain); lfoGain.connect(gain.gain);
+
+  src.connect(filter); filter.connect(gain); gain.connect(masterGain);
+  src.start(); lfo.start();
+  activeAudioNodes.push(src, lfo);
+}
+
+// Layer 4 — Bubbling/breathing mid-high texture (water, organic)
+function startTextureLayer() {
+  const dur = 22;
+  const buf = audioCtx.createBuffer(2, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
+  for (let ch = 0; ch < 2; ch++) {
+    const data = buf.getChannelData(ch);
+    for (let i = 0; i < data.length; i++) {
+      data[i] = (Math.random() * 2 - 1) * 0.3;
+    }
+  }
+  const src = audioCtx.createBufferSource();
+  src.buffer = buf; src.loop = true;
+
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.frequency.value = 1800;
+  filter.Q.value = 5;
+
+  const gain = audioCtx.createGain();
+  gain.gain.value = state.preferences.volume * 0.05;
+
+  // LFO modulating filter — bubbling movement
+  const lfo = audioCtx.createOscillator();
+  lfo.frequency.value = 0.13;
+  const lfoGain = audioCtx.createGain();
+  lfoGain.gain.value = 900;
+  lfo.connect(lfoGain); lfoGain.connect(filter.frequency);
+
+  // Second LFO modulating amplitude — atmend
+  const lfo2 = audioCtx.createOscillator();
+  lfo2.frequency.value = 0.21;
+  const lfo2Gain = audioCtx.createGain();
+  lfo2Gain.gain.value = state.preferences.volume * 0.03;
+  lfo2.connect(lfo2Gain); lfo2Gain.connect(gain.gain);
+
+  src.connect(filter); filter.connect(gain); gain.connect(masterGain);
+  src.start(); lfo.start(); lfo2.start();
+  activeAudioNodes.push(src, lfo, lfo2);
+}
+
+// Layer 5 — Vocal hint (tribal Khoomei-like resonance, very sparse)
+function startVocalLayer() {
+  // Detuned saws filtered to vocal formant frequencies
+  const carrier = audioCtx.createOscillator();
+  carrier.type = 'sawtooth';
+  carrier.frequency.value = 96; // low male voice fundamental
+
+  const detune = audioCtx.createOscillator();
+  detune.type = 'sawtooth';
+  detune.frequency.value = 96.4;
+
+  const mix = audioCtx.createGain();
+  mix.gain.value = 0.5;
+
+  carrier.connect(mix); detune.connect(mix);
+
+  // Vocal formant filters (vowel-like)
+  const f1 = audioCtx.createBiquadFilter();
+  f1.type = 'bandpass'; f1.frequency.value = 350; f1.Q.value = 8;
+  const f2 = audioCtx.createBiquadFilter();
+  f2.type = 'bandpass'; f2.frequency.value = 1100; f2.Q.value = 10;
+  const f3 = audioCtx.createBiquadFilter();
+  f3.type = 'bandpass'; f3.frequency.value = 2400; f3.Q.value = 12;
+
+  const gain = audioCtx.createGain();
+  // Very sparse — comes and goes with very slow envelope
+  gain.gain.value = 0;
+
+  // Slow gating envelope (appears for ~6s every ~30s)
+  const gateLfo = audioCtx.createOscillator();
+  gateLfo.frequency.value = 0.033; // 30s period
+  const gateGain = audioCtx.createGain();
+  gateGain.gain.value = state.preferences.volume * 0.04;
+  gateLfo.connect(gateGain); gateGain.connect(gain.gain);
+
+  // Vibrato on pitch
+  const vibrato = audioCtx.createOscillator();
+  vibrato.frequency.value = 5.5;
+  const vibratoGain = audioCtx.createGain();
+  vibratoGain.gain.value = 1.5;
+  vibrato.connect(vibratoGain);
+  vibratoGain.connect(carrier.frequency);
+  vibratoGain.connect(detune.frequency);
+
+  mix.connect(f1); mix.connect(f2); mix.connect(f3);
+  f1.connect(gain); f2.connect(gain); f3.connect(gain);
+  gain.connect(masterGain);
+
+  carrier.start(); detune.start(); gateLfo.start(); vibrato.start();
+  activeAudioNodes.push(carrier, detune, gateLfo, vibrato);
+}
+
+function startDrumming(bpm) {
+  if (!initAudio()) return;
+  currentBPM = bpm || 220;
+  drumActive = true;
+  drumStep = 0;
+  nextDrumTime = audioCtx.currentTime + 0.15;
+
+  const interval = 60000 / currentBPM;
+  document.documentElement.style.setProperty('--pulse-duration', interval + 'ms');
+
+  // Start all sustained layers
+  startBinauralLayer();
+  startSubBassLayer();
+  startTextureLayer();
+  startVocalLayer();
+
+  // Then start drum scheduler
+  scheduleDrums();
+
+  if (pulseElement) pulseElement.classList.add('active');
+}
+
+function stopDrumming() {
+  drumActive = false;
+  if (drumScheduler) { clearTimeout(drumScheduler); drumScheduler = null; }
+  // Fade out and stop sustained nodes
+  const stopAt = audioCtx ? audioCtx.currentTime + 0.6 : 0;
+  if (masterGain && audioCtx) {
+    try {
+      masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+      masterGain.gain.setValueAtTime(masterGain.gain.value, audioCtx.currentTime);
+      masterGain.gain.exponentialRampToValueAtTime(0.001, stopAt);
+    } catch (e) {}
+  }
+  setTimeout(() => {
+    activeAudioNodes.forEach(n => {
+      try { if (n.stop) n.stop(); if (n.disconnect) n.disconnect(); } catch (e) {}
+    });
+    activeAudioNodes = [];
+    if (masterGain && audioCtx) {
+      try {
+        masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+        masterGain.gain.setValueAtTime(1.0, audioCtx.currentTime);
+      } catch (e) {}
+    }
+  }, 700);
+  if (pulseElement) pulseElement.classList.remove('active');
+}
+
+function chime(freq, dur) {
+  initAudio();
+  const osc = audioCtx.createOscillator();
+  osc.type = 'sine'; osc.frequency.value = freq || 440;
+  const g = audioCtx.createGain();
+  g.gain.setValueAtTime(0.4, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (dur || 1.5));
+  osc.connect(g); g.connect(audioCtx.destination);
+  osc.start(); osc.stop(audioCtx.currentTime + (dur || 1.5));
+}
+
+function vibrate(pattern) {
+  if (!state.preferences.vibrate) return;
+  if (navigator.vibrate) navigator.vibrate(pattern);
+}
+
+// ============================================================
+// WAKE LOCK (keep screen on during session)
+// ============================================================
+let wakeLock = null;
+async function requestWakeLock() {
+  try {
+    if ('wakeLock' in navigator) {
+      wakeLock = await navigator.wakeLock.request('screen');
+    }
+  } catch (e) {}
+}
+function releaseWakeLock() {
+  if (wakeLock) { wakeLock.release(); wakeLock = null; }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && drumActive) requestWakeLock();
+});
+
+// ============================================================
+// ACHIEVEMENTS
+// ============================================================
+function unlock(id) {
+  if (state.achievements[id]) return;
+  state.achievements[id] = { unlockedAt: new Date().toISOString() };
+  saveState();
+  showAchievementToast(id);
+}
+function showAchievementToast(id) {
+  const a = ACHIEVEMENTS[id]; if (!a) return;
+  const toast = document.getElementById('ach-toast');
+  document.getElementById('ach-icon').textContent = a.icon;
+  document.getElementById('ach-title').textContent = a.title;
+  document.getElementById('ach-desc').textContent = a.desc + '   +' + a.xp + ' XP';
+  toast.classList.add('show');
+  vibrate([100, 50, 100]);
+  setTimeout(() => toast.classList.remove('show'), 4000);
+}
+function checkAchievements(newSession) {
+  if (state.sessions.length === 1) unlock('first_step');
+
+  const s = streak();
+  if (s >= 3) unlock('three_streak');
+  if (s >= 7) unlock('seven_streak');
+  if (s >= 14) unlock('fourteen_streak');
+  if (s >= 21) unlock('twentyone_streak');
+
+  const total = state.sessions.length;
+  if (total >= 10) unlock('ten_sessions');
+  if (total >= 20) unlock('twenty_sessions');
+  if (total >= 30) unlock('thirty_sessions');
+
+  if (newSession) {
+    if (newSession.durationMinutes >= 30) unlock('long_session');
+    if (newSession.log?.movement) unlock('first_movement');
+    if (newSession.log?.vocal) unlock('first_vocal');
+    if (newSession.log?.intensity >= 8) unlock('first_intense');
+    if (!newSession.sound) unlock('silent_practice');
+  }
+
+  // Phase completion: at least one session in last day of phase
+  const day = currentDay();
+  if (day > 14 && hasSessionsInPhase(1)) unlock('phase_1_complete');
+  if (day > 28 && hasSessionsInPhase(2)) unlock('phase_2_complete');
+  if (day > 42 && hasSessionsInPhase(3)) unlock('phase_3_complete');
+  if (day > 56 && hasSessionsInPhase(4)) unlock('phase_4_complete');
+
+  if (state.sessions.filter(s => s.log).length >= 10) unlock('log_master');
+  if (state.weekReviews.length >= 1) unlock('reflection');
+}
+function hasSessionsInPhase(phaseNum) {
+  const phase = PHASES[phaseNum - 1];
+  return state.sessions.some(s => {
+    const sDay = daysBetween(state.startDate, s.date) + 1;
+    return sDay >= phase.startDay && sDay <= phase.endDay;
+  });
+}
+
+// ============================================================
+// SESSION PLAYER
+// ============================================================
+let sessionTimer = null;
+let sessionRemaining = 0;
+let sessionTotal = 0;
+let sessionPaused = false;
+let sessionConfig = null;
+
+const PHASE_INSTRUCTIONS = {
+  1: [
+    { time: 0, title: 'Lege dich hin', text: '2 Minuten still atmen. Augen schliessen. Ankommen.' },
+    { time: 0.1, title: 'Höre', text: 'Lass die Trommel die Arbeit machen. Nicht suchen, nicht festhalten. Nur registrieren.' },
+    { time: 0.5, title: 'Bleib', text: 'Wenn Bilder, Kälte, Wärme, Impulse kommen — wahrnehmen, nicht greifen.' },
+    { time: 0.85, title: 'Komm zurück', text: 'In wenigen Minuten endet die Session. Bleib liegen, atme tiefer.' },
+    { time: 0.97, title: 'Öffne langsam die Augen', text: 'Wasser trinken. Logbuch schreiben.' }
+  ],
+  2: [
+    { time: 0, title: 'Stehen, Augen zu', text: 'Spüre dein Gewicht. Knie weich. Eine Minute.' },
+    { time: 0.05, title: 'Lass den Körper antworten', text: 'Wenn er schaukeln, schwanken, stampfen will — lass ihn.' },
+    { time: 0.4, title: 'Stimme dazu', text: 'Erst summen. Dann brummen. Dann was rauswill — auch komische Laute.' },
+    { time: 0.85, title: 'Komm zurück ins Stehen', text: 'Bewegung verlangsamen. Ruhig stehen.' },
+    { time: 0.97, title: 'Setz dich, atme', text: 'Wasser. Logbuch. Bleib noch 5 Minuten ruhig.' }
+  ],
+  3: [
+    { time: 0, title: 'Anfangsritual', text: '3 tiefe Atemzüge. Sage: "Ich gehe jetzt rein und kehre nach 20 Minuten zurück."' },
+    { time: 0.05, title: 'Bewegung, Stimme, Aufmerksamkeit', text: 'Wie in Phase 2 — aber bewusster. Du steuerst.' },
+    { time: 0.45, title: 'Ausstiegs-Übung', text: 'Komm kurz zurück. Augen auf. Ein Schluck Wasser. Dann wieder rein.' },
+    { time: 0.85, title: 'Letzte Minuten', text: 'Spüre den Übergang ins Klare hinein. Sanft, nicht abrupt.' },
+    { time: 0.97, title: 'Abschlussritual', text: '3 tiefe Atemzüge. Sage: "Ich bin wieder voll im Hier." Schritt aus dem Raum.' }
+  ],
+  4: [
+    { time: 0, title: 'Wähle deine Form', text: 'Mit oder ohne Sound. Liegend, sitzend, stehend. Dein System weiss inzwischen, was es braucht.' },
+    { time: 0.5, title: 'Beobachte dich', text: 'Was passiert anders als in den Wochen davor? Subtileres? Kürzeres? Tieferes?' },
+    { time: 0.97, title: 'Anker setzen', text: 'Was nimmst du in den Tag mit? Eine Geste, ein Wort, ein Atemzug.' }
+  ]
+};
+
+function startSession(opts) {
+  sessionConfig = opts;
+  const minutes = opts.minutes || 20;
+  sessionTotal = minutes * 60;
+  sessionRemaining = sessionTotal;
+  sessionPaused = false;
+
+  pulseElement = document.getElementById('player-pulse');
+  document.getElementById('player').classList.add('active');
+  document.getElementById('player-phase').textContent =
+    'Phase ' + (currentPhase()?.num || 0) + ' · Tag ' + currentDay() + ' · ' + minutes + ' Min';
+
+  updateInstruction(0);
+  updateTimer();
+
+  initAudio();
+  if (opts.sound !== false) {
+    setTimeout(() => startDrumming(opts.bpm || 220), 1500);
+  } else {
+    if (pulseElement) pulseElement.classList.remove('active');
+  }
+
+  requestWakeLock();
+  vibrate([200, 100, 200]);
+
+  sessionTimer = setInterval(() => {
+    if (sessionPaused) return;
+    sessionRemaining--;
+    updateTimer();
+
+    const elapsed = sessionTotal - sessionRemaining;
+    const progress = elapsed / sessionTotal;
+
+    updateInstruction(progress);
+
+    // Halftime ping
+    if (elapsed === Math.floor(sessionTotal / 2)) {
+      vibrate([50]);
+    }
+    // 5 min remaining
+    if (sessionRemaining === 300 && sessionTotal > 600) {
+      vibrate([100, 50, 100]);
+    }
+    // Final 30 seconds — gentle slowdown
+    if (sessionRemaining === 30 && drumActive) {
+      // tempo wind down would be complex; just signal
+      vibrate([80]);
+    }
+    if (sessionRemaining <= 0) {
+      finishSession();
+    }
+  }, 1000);
+}
+
+function updateTimer() {
+  const m = Math.floor(sessionRemaining / 60);
+  const s = sessionRemaining % 60;
+  document.getElementById('player-timer').textContent =
+    String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  const elapsed = sessionTotal - sessionRemaining;
+  const pct = Math.min(100, (elapsed / sessionTotal) * 100);
+  document.getElementById('player-progress-fill').style.width = pct + '%';
+}
+
+let lastInstructionIdx = -1;
+function updateInstruction(progress) {
+  const phase = currentPhase()?.num || 1;
+  const instructions = PHASE_INSTRUCTIONS[phase] || PHASE_INSTRUCTIONS[1];
+  let activeIdx = 0;
+  for (let i = 0; i < instructions.length; i++) {
+    if (progress >= instructions[i].time) activeIdx = i;
+  }
+  if (activeIdx !== lastInstructionIdx) {
+    const ins = instructions[activeIdx];
+    const el = document.getElementById('player-instruction');
+    el.style.opacity = 0;
+    setTimeout(() => {
+      el.innerHTML = '<h2>' + ins.title + '</h2><p>' + ins.text + '</p>';
+      el.style.transition = 'opacity 0.6s';
+      el.style.opacity = 1;
+    }, 300);
+    lastInstructionIdx = activeIdx;
+    if (activeIdx > 0) vibrate([50]);
+  }
+}
+
+function pauseSession() {
+  sessionPaused = !sessionPaused;
+  document.getElementById('player-pause').textContent = sessionPaused ? 'Weiter' : 'Pause';
+  if (sessionPaused) { stopDrumming(); }
+  else if (sessionConfig?.sound !== false) { startDrumming(sessionConfig?.bpm || 220); }
+}
+
+function endSessionEarly() {
+  if (sessionRemaining === sessionTotal) {
+    cancelSession(); return;
+  }
+  finishSession();
+}
+
+function cancelSession() {
+  stopDrumming();
+  releaseWakeLock();
+  if (sessionTimer) { clearInterval(sessionTimer); sessionTimer = null; }
+  document.getElementById('player').classList.remove('active');
+  lastInstructionIdx = -1;
+}
+
+function emergencyStop() {
+  stopDrumming();
+  vibrate([200, 100, 200, 100, 200]);
+  // Show grounding screen
+  const el = document.getElementById('player-instruction');
+  el.innerHTML = '<h2>Du bist hier.</h2><p>Atme tief. Zähle laut bis fünf. Wackle mit den Zehen. Wasser holen. Augen ganz öffnen.</p><p class="dim small" style="margin-top:1rem">Die Session ist beendet. Optional: Logbuch ausfüllen — was hat sich überfordernd angefühlt?</p>';
+  el.style.opacity = 1;
+  document.getElementById('player-pulse').style.display = 'none';
+  document.getElementById('player-timer').style.display = 'none';
+  document.getElementById('player-progress-fill').parentElement.style.display = 'none';
+  document.getElementById('player-controls').style.display = 'none';
+  document.getElementById('player-emergency').textContent = 'OK';
+  document.getElementById('player-emergency').style.background = 'var(--surface-2)';
+  document.getElementById('player-emergency').style.color = 'var(--text)';
+  document.getElementById('player-emergency').style.border = 'none';
+  document.getElementById('player-emergency').onclick = () => {
+    cancelSession();
+    resetPlayerUI();
+    showLogbookSheet({ emergency: true, durationMinutes: Math.ceil((sessionTotal - sessionRemaining) / 60), sound: sessionConfig?.sound });
+  };
+}
+function resetPlayerUI() {
+  document.getElementById('player-pulse').style.display = '';
+  document.getElementById('player-timer').style.display = '';
+  document.getElementById('player-progress-fill').parentElement.style.display = '';
+  document.getElementById('player-controls').style.display = '';
+  document.getElementById('player-emergency').style.background = '';
+  document.getElementById('player-emergency').style.color = '';
+  document.getElementById('player-emergency').style.border = '';
+  document.getElementById('player-emergency').textContent = '⚠ Sofort beenden';
+  document.getElementById('player-emergency').onclick = emergencyStop;
+}
+
+function finishSession() {
+  stopDrumming();
+  releaseWakeLock();
+  if (sessionTimer) { clearInterval(sessionTimer); sessionTimer = null; }
+
+  // Closing chime
+  chime(396, 1.2);
+  setTimeout(() => chime(528, 1.5), 600);
+  vibrate([300, 100, 300]);
+
+  setTimeout(() => {
+    cancelSession();
+    resetPlayerUI();
+    showLogbookSheet({
+      durationMinutes: Math.ceil((sessionTotal - sessionRemaining) / 60) || (sessionTotal / 60),
+      sound: sessionConfig?.sound !== false
+    });
+  }, 2200);
+}
+
+// ============================================================
+// LOGBOOK SHEET
+// ============================================================
+let logState = { intensity: 5, movement: false, vocal: false, mood: 'neutral', exit: 'sauber', notes: '', sound: true, durationMinutes: 20, emergency: false };
+
+function showLogbookSheet(opts) {
+  logState = { ...logState, ...opts, intensity: 5, movement: false, vocal: false, mood: 'neutral', exit: 'sauber', notes: '' };
+  const m = document.getElementById('modal');
+  document.getElementById('modal-content').innerHTML = renderLogbookSheet();
+  m.classList.add('active');
+  bindLogbookEvents();
+}
+
+function renderLogbookSheet() {
+  return `
+    <h2>Logbuch · Session</h2>
+    <p class="small dim">Zwei Minuten reichen. Knapper ist besser als nichts.</p>
+
+    <div class="slider-row">
+      <label>Körperliche Intensität <span class="slider-value" id="lb-intensity-val">5</span></label>
+      <input type="range" min="0" max="10" value="5" id="lb-intensity">
+    </div>
+
+    <label>Was war da?</label>
+    <div class="tag-picker" id="lb-tags-what">
+      <span class="tag" data-key="movement">Bewegungsimpuls</span>
+      <span class="tag" data-key="vocal">Vokalisation</span>
+      <span class="tag" data-key="images">Bilder</span>
+      <span class="tag" data-key="warmth">Wärme/Kälte</span>
+      <span class="tag" data-key="emotion">Emotionswelle</span>
+      <span class="tag" data-key="sleep">Müdigkeit</span>
+    </div>
+
+    <label>Tönung</label>
+    <div class="tag-picker" id="lb-tags-mood">
+      <span class="tag" data-key="beruhigt">Beruhigt</span>
+      <span class="tag selected" data-key="neutral">Neutral</span>
+      <span class="tag" data-key="aufgewuehlt">Aufgewühlt</span>
+      <span class="tag" data-key="klar">Klar</span>
+    </div>
+
+    <label>Ein-/Ausstieg</label>
+    <div class="tag-picker" id="lb-tags-exit">
+      <span class="tag selected" data-key="sauber">Sauber</span>
+      <span class="tag" data-key="holprig">Holprig</span>
+      <span class="tag" data-key="verzoegert">Verzögert</span>
+    </div>
+
+    <label>Notiz fürs nächste Mal (optional)</label>
+    <textarea id="lb-notes" placeholder="Ein Satz reicht..."></textarea>
+
+    <div class="spacer"></div>
+    <button class="btn-primary" onclick="saveLogbook()">Speichern</button>
+    <div class="spacer"></div>
+    <button class="btn-ghost" onclick="closeModal()">Ohne Logbuch speichern</button>
+  `;
+}
+
+function bindLogbookEvents() {
+  document.getElementById('lb-intensity').oninput = (e) => {
+    logState.intensity = +e.target.value;
+    document.getElementById('lb-intensity-val').textContent = e.target.value;
+  };
+  document.querySelectorAll('#lb-tags-what .tag').forEach(t => {
+    t.onclick = () => {
+      t.classList.toggle('selected');
+      logState[t.dataset.key] = t.classList.contains('selected');
+      if (t.dataset.key === 'movement' || t.dataset.key === 'vocal') {
+        logState[t.dataset.key] = t.classList.contains('selected');
+      }
+    };
+  });
+  document.querySelectorAll('#lb-tags-mood .tag').forEach(t => {
+    t.onclick = () => {
+      document.querySelectorAll('#lb-tags-mood .tag').forEach(x => x.classList.remove('selected'));
+      t.classList.add('selected');
+      logState.mood = t.dataset.key;
+    };
+  });
+  document.querySelectorAll('#lb-tags-exit .tag').forEach(t => {
+    t.onclick = () => {
+      document.querySelectorAll('#lb-tags-exit .tag').forEach(x => x.classList.remove('selected'));
+      t.classList.add('selected');
+      logState.exit = t.dataset.key;
+    };
+  });
+}
+
+function saveLogbook() {
+  logState.notes = document.getElementById('lb-notes').value;
+  saveSession(true);
+  closeModal();
+  navigate('today');
+}
+
+function saveSession(withLog) {
+  const session = {
+    id: Date.now(),
+    date: todayISO(),
+    timestamp: new Date().toISOString(),
+    phase: currentPhase()?.num || 1,
+    day: currentDay(),
+    durationMinutes: logState.durationMinutes,
+    sound: logState.sound,
+    log: withLog ? { ...logState } : null
+  };
+  state.sessions.push(session);
+  saveState();
+  checkAchievements(session);
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+}
+
+// ============================================================
+// VIEWS
+// ============================================================
+function navigate(view) {
+  currentView = view;
+  render();
+  // Scroll to top
+  window.scrollTo(0, 0);
+}
+let currentView = 'today';
+
+function render() {
+  if (!state.startDate || !state.prerequisitesAccepted) {
+    renderOnboarding();
+    document.getElementById('nav').classList.add('hidden');
+    return;
+  }
+  document.getElementById('nav').classList.remove('hidden');
+  renderNav();
+
+  switch (currentView) {
+    case 'today': renderToday(); break;
+    case 'plan': renderPlan(); break;
+    case 'log': renderLog(); break;
+    case 'achievements': renderAchievements(); break;
+    case 'settings': renderSettings(); break;
+    default: renderToday();
+  }
+}
+
+function renderNav() {
+  const items = [
+    { id: 'today', icon: '🌙', label: 'Heute' },
+    { id: 'plan', icon: '🗺', label: 'Plan' },
+    { id: 'log', icon: '📓', label: 'Logbuch' },
+    { id: 'achievements', icon: '✨', label: 'Erfolge' },
+    { id: 'settings', icon: '⚙', label: 'Mehr' }
+  ];
+  document.getElementById('nav').innerHTML = items.map(i =>
+    `<button class="${currentView === i.id ? 'active' : ''}" onclick="navigate('${i.id}')">
+      <span class="icon">${i.icon}</span>
+      <span>${i.label}</span>
+    </button>`
+  ).join('');
+}
+
+// --- ONBOARDING ---
+function renderOnboarding() {
+  if (!state.prerequisitesAccepted) {
+    renderPrerequisites();
+  } else if (!state.startDate) {
+    renderStart();
+  }
+}
+
+function renderPrerequisites() {
+  const checks = [
+    'Ich habe keine aktuelle psychische Krise, akute Depression mit Suizidgedanken oder Manie.',
+    'Ich habe keine diagnostizierte Psychose, Schizophrenie oder schwere dissoziative Störung.',
+    'Ich habe keine akute, unverarbeitete schwere PTBS.',
+    'Ich bin nicht in akuter Substanzabhängigkeit.',
+    'Ich habe keine schwere Herz-Kreislauf-Erkrankung.',
+    'Ich habe aktuell keinen Atemwegsinfekt (sonst pausiere ich).',
+    'Ich verstehe: Dies ist kein offizielles Sombrun-Training, sondern ein eigenverantwortlicher Vorbereitungspfad.',
+    'Ich verstehe: Bei Warnsignalen (Kontrollverlust, anhaltende belastende Bilder, Dissoziation im Alltag) breche ich ab und suche professionelle Unterstützung.'
+  ];
+
+  document.getElementById('app').innerHTML = `
+    <div class="welcome">
+      <div class="moon-icon">🌑</div>
+      <h1>Trance</h1>
+      <p class="subtitle">Selbstlernpfad nach Sombrun</p>
+    </div>
+    <div class="card card-warn">
+      <h3 style="color: var(--warning);">Kurz prüfen, dann starten</h3>
+      <p class="small">Acht Punkte. Wenn auch nur einer nicht zutrifft, nicht alleine starten — sondern mit Hausärzt:in oder Therapeut:in sprechen.</p>
+      <div id="check-list" style="margin-top: 1rem;">
+        ${checks.map((c, i) => `
+          <div class="check-item" data-idx="${i}" onclick="toggleCheck(${i})">
+            <div class="check-box" id="cb-${i}"></div>
+            <div class="check-text">${c}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="spacer"></div>
+      <button class="btn-primary" id="prereq-confirm" disabled style="opacity:0.4;" onclick="acceptPrerequisites()">Bestätigen und weiter</button>
+    </div>
+  `;
+}
+
+let checkedItems = new Set();
+function toggleCheck(i) {
+  const item = document.querySelector(`[data-idx="${i}"]`);
+  const box = document.getElementById(`cb-${i}`);
+  if (checkedItems.has(i)) {
+    checkedItems.delete(i);
+    item.classList.remove('checked');
+    box.textContent = '';
+  } else {
+    checkedItems.add(i);
+    item.classList.add('checked');
+    box.textContent = '✓';
+  }
+  const btn = document.getElementById('prereq-confirm');
+  if (checkedItems.size === 8) {
+    btn.disabled = false;
+    btn.style.opacity = 1;
+  } else {
+    btn.disabled = true;
+    btn.style.opacity = 0.4;
+  }
+}
+function acceptPrerequisites() {
+  state.prerequisitesAccepted = true;
+  saveState();
+  render();
+}
+
+function renderStart() {
+  document.getElementById('app').innerHTML = `
+    <div class="welcome">
+      <div class="moon-icon">🌒</div>
+      <h1>Wann beginnst du?</h1>
+      <p class="subtitle">Heute, morgen, am Wochenende</p>
+    </div>
+    <div class="card">
+      <label>Startdatum</label>
+      <input type="date" id="start-date" value="${todayISO()}">
+      <div class="spacer"></div>
+      <p class="small dim">Vor Phase 1 brauchst du eine Vorbereitungswoche: Kopfhörer, Drumming-Tracks, Setting fixieren, Sombruns Talks-at-Google-Vortrag schauen. Der Tag-1-Counter beginnt mit deiner ersten Session.</p>
+      <div class="spacer"></div>
+      <button class="btn-primary" onclick="startJourney()">Reise beginnen</button>
+    </div>
+  `;
+}
+
+function startJourney() {
+  state.startDate = document.getElementById('start-date').value;
+  state.appCreated = new Date().toISOString();
+  saveState();
+  render();
+}
+
+// --- TODAY ---
+function renderToday() {
+  const day = currentDay();
+  const phase = currentPhase();
+  const s = streak();
+  const xp = totalXP();
+  const tot = state.sessions.length;
+  const todayCount = todayDoneCount();
+
+  if (day < 1) {
+    // Before start
+    document.getElementById('app').innerHTML = `
+      <div class="app-header">
+        <div class="app-title">Trance</div>
+        <div class="app-day">Beginnt am ${formatDate(state.startDate)}</div>
+      </div>
+      <div class="card center">
+        <h2>🌑</h2>
+        <p>Dein Pfad beginnt am <strong>${formatDate(state.startDate)}</strong>.</p>
+        <p class="small dim">Nutze die Zeit für Phase 0: Kopfhörer testen, Drumming-Track antesten, Sombrun-Vortrag anschauen.</p>
+        <div class="spacer"></div>
+        <button class="btn-secondary" onclick="navigate('plan')">Plan ansehen</button>
+      </div>
+    `;
+    return;
+  }
+
+  document.getElementById('app').innerHTML = `
+    <div class="app-header">
+      <div class="app-title">Trance</div>
+      <div class="app-day">Tag ${day}/56 · Streak ${s}</div>
+    </div>
+
+    <div class="moon-progress">
+      ${renderMoonProgress(day)}
+    </div>
+
+    <div class="card card-accent">
+      <div class="phase-badge">Phase ${phase?.num || '–'}</div>
+      <h2 style="margin-top:0.75rem;">${phase?.name || 'Integration'}</h2>
+      <p class="small dim">${phase?.freq || ''} · ca. ${phase?.mins || 20} Min · ${phase?.setting || ''}</p>
+
+      <div class="spacer"></div>
+
+      ${todayCount > 0
+        ? `<p class="small accent">✓ Heute schon ${todayCount}× praktiziert${todayCount > 1 ? '. Gönn dir Pause oder mach noch eine.' : '.'}</p>`
+        : `<p class="small dim">Heute noch keine Session.</p>`}
+
+      <div class="spacer"></div>
+
+      <button class="btn-primary" onclick="quickStart('full')">▶ Session starten (${phase?.mins || 20} Min)</button>
+      <div class="spacer"></div>
+      <div class="btn-row">
+        <button class="btn-ghost" onclick="quickStart('short')">Kurz (10)</button>
+        <button class="btn-ghost" onclick="quickStart('long')">Lang (30)</button>
+        <button class="btn-ghost" onclick="quickStart('silent')">Still</button>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-cell">
+        <div class="num">${tot}</div>
+        <div class="label">Sessions</div>
+      </div>
+      <div class="stat-cell">
+        <div class="num">${totalMinutes()}</div>
+        <div class="label">Minuten</div>
+      </div>
+      <div class="stat-cell">
+        <div class="num">${xp}</div>
+        <div class="label">XP</div>
+      </div>
+    </div>
+
+    ${day > 0 && (day - 1) % 7 === 0 && day > 1 && !hasReviewedThisWeek() ? `
+      <div class="card card-accent" style="border-color:var(--accent);">
+        <h3>Wochen-Review fällig</h3>
+        <p class="small">Was hat sich verändert gegenüber letzter Woche? 10 Minuten reichen.</p>
+        <div class="spacer"></div>
+        <button class="btn-primary" onclick="openWeekReview()">Review schreiben</button>
+      </div>
+    ` : ''}
+
+    <div class="card">
+      <h3>Heute im Fokus</h3>
+      <p>${getDailyFocus()}</p>
+    </div>
+  `;
+}
+
+function hasReviewedThisWeek() {
+  const week = Math.floor((currentDay() - 1) / 7);
+  return state.weekReviews.some(r => r.week === week);
+}
+
+function renderMoonProgress(day) {
+  const moons = ['🌑','🌒','🌓','🌔','🌕','🌖','🌗','🌘'];
+  const week = Math.min(8, Math.ceil(day / 7));
+  return moons.map((m, i) => {
+    const w = i + 1;
+    let cls = '';
+    if (w < week) cls = 'done';
+    else if (w === week) cls = 'done current';
+    return `<div class="moon-cell ${cls}">${m}</div>`;
+  }).join('');
+}
+
+function getDailyFocus() {
+  const phase = currentPhase();
+  if (!phase) return 'Ankommen, Voreinstellung, ohne Druck.';
+  const focuses = {
+    1: ['Höre einfach. Nichts erzwingen.', 'Beobachte, was im Körper passiert.', 'Auch wenn nichts passiert: das ist der erste Schritt.', 'Atem ist immer der erste Anker.'],
+    2: ['Bewegung darf klein sein.', 'Stimme darf zaghaft sein.', 'Niemand hört dich. Mach den ersten Laut.', 'Schwanken statt tanzen — auch das ist Praxis.'],
+    3: ['Anfangsritual jedes Mal gleich.', 'Bewusst aussteigen üben.', 'Kontrolle ist nicht Anspannung.', 'Ein Versuch ohne Sound — wenn es sich richtig anfühlt.'],
+    4: ['Was braucht dein System heute?', 'Kürzer kann tiefer sein.', 'Anwendung statt Übung — was nimmst du in den Tag mit?', 'Du weisst inzwischen, was wirkt. Vertraue darauf.']
+  };
+  const opts = focuses[phase.num] || focuses[1];
+  const seed = currentDay();
+  return opts[seed % opts.length];
+}
+
+function quickStart(mode) {
+  const phase = currentPhase();
+  let opts = { sound: true, bpm: 220, minutes: phase?.mins || 20 };
+  if (mode === 'short') opts.minutes = 10;
+  if (mode === 'long') opts.minutes = 30;
+  if (mode === 'silent') opts.sound = false;
+  startSession(opts);
+}
+
+// --- PLAN ---
+function renderPlan() {
+  const day = currentDay();
+  document.getElementById('app').innerHTML = `
+    <div class="app-header">
+      <div class="app-title">Plan</div>
+      <div class="app-day">Tag ${day}/56</div>
+    </div>
+
+    ${PHASES.map(p => {
+      const isDone = day > p.endDay;
+      const isActive = day >= p.startDay && day <= p.endDay;
+      const cls = isDone ? 'done' : (isActive ? 'active' : '');
+      return `
+        <div class="card plan-week ${cls}">
+          <h3>
+            <span>Phase ${p.num} — ${p.name}</span>
+            <span class="plan-week-status">${isDone ? '✓ Vollendet' : isActive ? 'AKTUELL' : 'Wartet'}</span>
+          </h3>
+          <p class="small dim">Wochen ${p.weeks} (Tag ${p.startDay}–${p.endDay})</p>
+          <p class="small"><strong>Frequenz:</strong> ${p.freq} · <strong>Dauer:</strong> ca. ${p.mins} Min</p>
+          <p class="small"><strong>Setting:</strong> ${p.setting}</p>
+          <p style="margin-top:0.75rem;">${getPhaseDescription(p.num)}</p>
+        </div>
+      `;
+    }).join('')}
+
+    <div class="card">
+      <h3>Brücke zum offiziellen Pfad</h3>
+      <p class="small">Wenn nach 6–8 Wochen der Pfad tragfähig wirkt: TranceLab Paris (Sombruns Institut). Schnupper-Atelier (~85 €, 3h) oder Voll-Stage (4 Tage in Präsenz, 2×2 Tage).</p>
+    </div>
+
+    <div class="card card-warn">
+      <h3 style="color:var(--warning);">⚠ Abbruch-Kriterien</h3>
+      <ul class="small" style="padding-left:1.2rem; margin-top:0.5rem;">
+        <li>Eindruck, nicht mehr willentlich aussteigen zu können</li>
+        <li>Belastende Bilder, die nach Session nicht abklingen</li>
+        <li>Schlafqualität deutlich schlechter über 3+ Tage</li>
+        <li>Dissoziations-Symptome im Alltag</li>
+        <li>Anhaltende Angst nach Sessions</li>
+        <li>Atemwegsinfekt → aussetzen bis ausgeheilt</li>
+      </ul>
+      <div class="spacer"></div>
+      <p class="small">Bei Punkten 2–4: nicht alleine weitermachen. Hausärzt:in oder Therapeut:in.</p>
+    </div>
+  `;
+}
+
+function getPhaseDescription(num) {
+  const desc = {
+    1: 'Liegend hören. Nichts erzwingen. Der Körper lernt das Tempo. Viele erleben in den ersten 1–3 Sessions «nichts» — das ist Teil des Conditioning.',
+    2: 'Stehend. Bewegungsimpulse zulassen. Vokalisationen einführen — erst summen, dann brummen, dann freie Laute. Der entscheidende Schritt.',
+    3: 'Anfangs- und Abschlussritual fix einrichten. Mitten in der Session bewusst aussteigen üben. Erste Session ohne Sound versuchen.',
+    4: 'Variable Praxis: kurze Sessions vor kreativer Arbeit, lange am Wochenende, mit oder ohne Sound. Anwendungs-Experimente.'
+  };
+  return desc[num];
+}
+
+// --- LOG ---
+function renderLog() {
+  const sorted = [...state.sessions].sort((a,b) => b.timestamp.localeCompare(a.timestamp));
+  document.getElementById('app').innerHTML = `
+    <div class="app-header">
+      <div class="app-title">Logbuch</div>
+      <div class="app-day">${state.sessions.length} Sessions</div>
+    </div>
+
+    ${sorted.length === 0 ? `
+      <div class="card center">
+        <p class="dim">Noch keine Sessions. Geh auf Heute und starte.</p>
+      </div>
+    ` : sorted.slice(0, 50).map(s => `
+      <div class="log-item">
+        <div class="log-item-header">
+          <span>${formatDate(s.date)} · Phase ${s.phase} · ${s.durationMinutes} Min ${s.sound ? '🥁' : '🤫'}</span>
+          ${s.log ? '' : '<span class="small">— ohne Logbuch</span>'}
+        </div>
+        ${s.log ? `
+          <div>Intensität: <strong>${s.log.intensity}/10</strong> · Tönung: <strong>${s.log.mood}</strong></div>
+          ${s.log.notes ? `<p class="small" style="margin-top:0.5rem;">${escapeHTML(s.log.notes)}</p>` : ''}
+          <div class="log-item-tags">
+            ${s.log.movement ? '<span class="tag active">Bewegung</span>' : ''}
+            ${s.log.vocal ? '<span class="tag active">Stimme</span>' : ''}
+            ${s.log.images ? '<span class="tag active">Bilder</span>' : ''}
+            ${s.log.warmth ? '<span class="tag active">Wärme/Kälte</span>' : ''}
+            ${s.log.emotion ? '<span class="tag active">Emotion</span>' : ''}
+            ${s.log.sleep ? '<span class="tag active">Müde</span>' : ''}
+            ${s.log.exit ? `<span class="tag">Ausstieg: ${s.log.exit}</span>` : ''}
+          </div>
+        ` : ''}
+      </div>
+    `).join('')}
+
+    ${state.weekReviews.length > 0 ? `
+      <h2 style="margin-top:2rem;">Wochen-Reviews</h2>
+      ${state.weekReviews.map(r => `
+        <div class="log-item">
+          <div class="log-item-header">
+            <span>Woche ${r.week + 1} · ${formatDate(r.date)}</span>
+          </div>
+          <p class="small" style="margin-top:0.5rem;">${escapeHTML(r.text)}</p>
+        </div>
+      `).join('')}
+    ` : ''}
+  `;
+}
+
+function openWeekReview() {
+  const week = Math.floor((currentDay() - 1) / 7);
+  document.getElementById('modal-content').innerHTML = `
+    <h2>Wochen-Review · Woche ${week + 1}</h2>
+    <p class="small dim">Was hat sich verändert? Was war anders als letzte Woche?</p>
+    <textarea id="wr-text" placeholder="Frei schreiben — keine Form, keine Regeln..."></textarea>
+    <div class="spacer"></div>
+    <div class="btn-row">
+      <button class="btn-ghost" onclick="closeModal()">Später</button>
+      <button class="btn-primary" onclick="saveWeekReview(${week})">Speichern</button>
+    </div>
+  `;
+  document.getElementById('modal').classList.add('active');
+}
+function saveWeekReview(week) {
+  const text = document.getElementById('wr-text').value;
+  if (!text.trim()) { closeModal(); return; }
+  state.weekReviews.push({ week, date: todayISO(), text });
+  saveState();
+  checkAchievements();
+  closeModal();
+  navigate('today');
+}
+
+// --- ACHIEVEMENTS ---
+function renderAchievements() {
+  const xp = totalXP();
+  const unlocked = Object.keys(state.achievements).length;
+  document.getElementById('app').innerHTML = `
+    <div class="app-header">
+      <div class="app-title">Erfolge</div>
+      <div class="app-day">${unlocked}/${Object.keys(ACHIEVEMENTS).length} · ${xp} XP</div>
+    </div>
+
+    <div class="card center">
+      <p class="small dim">Achievements sind keine Belohnung von aussen. Sie sind Spiegel: Du hast etwas gemacht, das vorher nicht da war.</p>
+    </div>
+
+    <div class="ach-grid" style="margin-top:1rem;">
+      ${Object.entries(ACHIEVEMENTS).map(([id, a]) => {
+        const got = !!state.achievements[id];
+        return `
+          <div class="ach-card ${got ? 'unlocked' : ''}">
+            <div class="icon">${a.icon}</div>
+            <div class="title">${a.title}</div>
+            <div class="desc">${a.desc}</div>
+            ${got ? '<div class="small accent" style="margin-top:0.5rem;">+' + a.xp + ' XP</div>' : ''}
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+// --- SETTINGS ---
+function renderSettings() {
+  document.getElementById('app').innerHTML = `
+    <div class="app-header">
+      <div class="app-title">Mehr</div>
+      <div class="app-day"></div>
+    </div>
+
+    <div class="card">
+      <h3>Einstellungen</h3>
+      <div class="slider-row">
+        <label>Lautstärke <span class="slider-value" id="vol-val">${Math.round(state.preferences.volume * 100)}%</span></label>
+        <input type="range" min="0" max="100" value="${Math.round(state.preferences.volume * 100)}" id="vol-slider">
+      </div>
+
+      <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+        <input type="checkbox" ${state.preferences.vibrate ? 'checked' : ''} id="vibrate-toggle"> Haptik (Vibration)
+      </label>
+    </div>
+
+    <div class="card">
+      <h3>Schnellsessions</h3>
+      <p class="small dim">Wenn du ausserhalb der Phasenlogik üben willst.</p>
+      <div class="spacer"></div>
+      <div class="btn-row">
+        <button class="btn-ghost" onclick="quickStart('short')">10 Min</button>
+        <button class="btn-ghost" onclick="quickStart('full')">20 Min</button>
+        <button class="btn-ghost" onclick="quickStart('long')">30 Min</button>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn-secondary" onclick="quickStart('silent')">Stille Session (kein Sound)</button>
+    </div>
+
+    <div class="card">
+      <h3>Daten</h3>
+      <p class="small dim">Alles wird lokal auf diesem Gerät gespeichert. Kein Cloud-Sync, kein Tracking.</p>
+      <div class="spacer"></div>
+      <button class="btn-ghost" onclick="exportData()">Daten exportieren (JSON)</button>
+      <div class="spacer"></div>
+      <button class="btn-danger" onclick="resetState()">Alles zurücksetzen</button>
+    </div>
+
+    <div class="card card-accent">
+      <h3>Kopfhörer dringend empfohlen</h3>
+      <p class="small">Die Audio-Engine arbeitet mit binauralen Tönen (150 Hz links / 154 Hz rechts = 4 Hz Theta-Schwebung im Gehirn). Das funktioniert nur mit Kopfhörern. Über Lautsprecher mischen sich die Kanäle und die Wirkung ist weg.</p>
+    </div>
+
+    <div class="card">
+      <h3>Über</h3>
+      <p class="small">Selbstlernpfad nach der Mechanik der Self-Induced Cognitive Trance (SICT/AICT) von Corine Sombrun und dem TranceScience Research Institute. Diese App ist nicht offiziell von TranceScience.</p>
+      <p class="small dim" style="margin-top:0.5rem;">Audio-Engine (5 Layer):<br>
+        ① Mongolische Frame-Drum-Sequenzen, gebrochen/synkopiert (220 BPM, ±7 ms human feel, gelegentliche Ghost-Hits und Triolen)<br>
+        ② Binaurale Beats 150/154 Hz → 4 Hz Theta-Wellen<br>
+        ③ Sub-Bass-Rumbeln (Brown Noise mit Lowpass &lt;75 Hz, langsame Atmung)<br>
+        ④ Bubbling-Texturen mit Bandpass-LFO (kochendes Wasser-Charakter)<br>
+        ⑤ Vokal-Hauch (Khoomei-artige Resonanz, alle ~30 s kurzer Atem)<br><br>
+        Inspiriert von Sombruns Loop-Komposition (mongolische Trommel-Sequenzen + binaurale Töne 100–200 Hz mit &lt;10 Hz Schwebung + Erdbeben-/Wasser-Texturen + tribale Vokal-Elemente). Kein Sample, alles in Echtzeit synthetisiert.</p>
+    </div>
+  `;
+
+  document.getElementById('vol-slider').oninput = (e) => {
+    state.preferences.volume = +e.target.value / 100;
+    document.getElementById('vol-val').textContent = e.target.value + '%';
+    saveState();
+  };
+  document.getElementById('vibrate-toggle').onchange = (e) => {
+    state.preferences.vibrate = e.target.checked;
+    saveState();
+  };
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'trance-app-export-' + todayISO() + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ============================================================
+// UTILITY
+// ============================================================
+function formatDate(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString('de-CH', { weekday: 'short', day: '2-digit', month: 'short' });
+}
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ============================================================
+// EVENT BINDINGS
+// ============================================================
+document.getElementById('player-pause').onclick = pauseSession;
+document.getElementById('player-end').onclick = endSessionEarly;
+document.getElementById('player-emergency').onclick = emergencyStop;
+document.getElementById('modal').onclick = (e) => {
+  if (e.target === document.getElementById('modal')) closeModal();
+};
+
+// Prevent iOS swipe-to-go-back during session
+document.addEventListener('touchstart', (e) => {
+  if (document.getElementById('player').classList.contains('active')) {
+    if (e.touches[0].clientX < 20) e.preventDefault();
+  }
+}, { passive: false });
+
+// ============================================================
+// IOS HARDENING & ERROR DISPLAY
+// ============================================================
+// Display fatal errors visibly (iOS has no console)
+window.addEventListener('error', (e) => {
+  const msg = (e.message || 'Unknown error') + '\n' + (e.filename || '') + ':' + (e.lineno || '');
+  showFatalError(msg);
+});
+window.addEventListener('unhandledrejection', (e) => {
+  showFatalError('Promise rejected: ' + (e.reason?.message || e.reason || 'unknown'));
+});
+function showFatalError(msg) {
+  let el = document.getElementById('fatal-error');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'fatal-error';
+    el.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#c4543a;color:white;padding:1rem;font-size:0.8rem;z-index:9999;font-family:monospace;white-space:pre-wrap;max-height:40vh;overflow:auto;';
+    document.body.appendChild(el);
+  }
+  el.textContent = (el.textContent || '') + '\n' + msg;
+}
+
+// Detect file:// protocol — localStorage is broken on iOS in this case
+function isFileProtocol() {
+  return location.protocol === 'file:';
+}
+
+// Test whether localStorage actually works (iOS Safari Private Mode + file:// kill it)
+function localStorageWorks() {
+  try {
+    const k = '__test_' + Date.now();
+    localStorage.setItem(k, '1');
+    const ok = localStorage.getItem(k) === '1';
+    localStorage.removeItem(k);
+    return ok;
+  } catch (e) { return false; }
+}
+
+// Robust audio context bootstrap — iOS requires user gesture every time after backgrounding
+function ensureAudio() {
+  try {
+    if (!audioCtx) {
+      const Ctor = window.AudioContext || window.webkitAudioContext;
+      if (!Ctor) return false;
+      audioCtx = new Ctor();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    return true;
+  } catch (e) {
+    showFatalError('Audio init failed: ' + e.message);
+    return false;
+  }
+}
+
+// Init
+try {
+  if (!localStorageWorks()) {
+    document.body.innerHTML = `
+      <div style="padding:2rem;font-family:-apple-system,sans-serif;color:#ede4d6;background:#0d0a08;min-height:100vh;">
+        <h2 style="font-family:Baskerville,serif;color:#c89f5a;">Speicher nicht verfuegbar</h2>
+        <p style="margin:1rem 0;line-height:1.5;">Die App kann auf diesem Geraet keine Daten speichern.</p>
+        <p style="margin:1rem 0;line-height:1.5;"><strong>Wahrscheinlichste Ursache:</strong></p>
+        <ul style="padding-left:1.2rem;line-height:1.6;">
+          <li>Du hast die Datei direkt geoeffnet (URL beginnt mit <code>file://</code>). iOS Safari verbietet localStorage fuer lokale Dateien.</li>
+          <li>Oder Privates Surfen ist aktiv. Schliesse das Privat-Tab, oeffne ein normales Tab.</li>
+        </ul>
+        <p style="margin:1rem 0;line-height:1.5;"><strong>Loesung:</strong> Die App muss ueber HTTP/HTTPS geladen werden. Auf dem Mac das <code>start.command</code>-Skript doppelklicken, dann am iPhone die angezeigte URL in Safari oeffnen.</p>
+        <p style="margin:1rem 0;color:#9e8e7a;font-size:0.85rem;">Aktuelles Protokoll: <code>${location.protocol}</code></p>
+      </div>
+    `;
+  } else {
+    loadState();
+    render();
+  }
+} catch (e) {
+  showFatalError('Init failed: ' + e.message + '\n' + e.stack);
+}
+</script>
+</body>
+</html>
